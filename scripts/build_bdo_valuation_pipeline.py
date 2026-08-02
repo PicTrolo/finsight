@@ -16,7 +16,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PARSER_OUTPUT = ROOT / "output" / "fs-testing" / "bdo"
+PARSER_OUTPUT = ROOT / "archive" / "local-audit" / "pse" / "fs-testing" / "bdo"
 CORPUS = PARSER_OUTPUT / "corpora" / "BDO"
 FRONTEND_OUTPUT = (
     ROOT / "frontend" / "src" / "research" / "generated" / "bdo-valuation.js"
@@ -53,6 +53,92 @@ def write_javascript_module(path: Path, value: dict[str, Any]) -> None:
         encoding="utf-8",
     )
     temporary.replace(path)
+
+
+def build_public_bdo_artifact(audit_result: dict[str, Any]) -> dict[str, Any]:
+    """Return the allowlisted, derived-only BDO browser artifact."""
+    normalized = audit_result["normalized_inputs"]
+    assumptions = audit_result["assumptions"]
+
+    def public_scenario(scenario: dict[str, Any]) -> dict[str, Any]:
+        detail = scenario["detail"]
+        return {
+            "model": "residual_income",
+            "intrinsic_value": scenario["intrinsic_value"],
+            "validation": {
+                "status": scenario["validation"]["status"],
+                "warnings": list(scenario["validation"].get("warnings", [])),
+            },
+            "detail": {
+                "book_value_per_share": detail["book_value_per_share"],
+                "current_roe": detail["current_roe"],
+                "cost_of_equity": detail["cost_of_equity"],
+                "current_payout_ratio": detail["current_payout_ratio"],
+                "terminal_roe": detail["terminal_roe"],
+                "terminal_growth": detail["terminal_growth"],
+                "ddm_cross_check": detail["ddm_cross_check"],
+                "justified_pb_multiple": detail["justified_pb_multiple"],
+                "justified_pb_value": detail["justified_pb_value"],
+            },
+        }
+
+    scenarios = {
+        name: public_scenario(scenario)
+        for name, scenario in audit_result["scenarios"].items()
+    }
+    return {
+        "symbol": "BDO",
+        "name": "BDO Unibank, Inc.",
+        "shortName": "BDO Unibank",
+        "sector": "Financials",
+        "subsector": "Banks",
+        "color": "#003b73",
+        "dataConfidence": 0.9,
+        "insight": (
+            "BDO remains profitable and well-capitalized; the valuation depends "
+            "mainly on sustainable ROE relative to the cost of equity."
+        ),
+        "source": {
+            "label": "BDO public filings through 30 June 2026",
+            "href": "https://edge.pse.com.ph/",
+        },
+        "financials": {
+            "period": audit_result["financial_period"],
+            "periodEnd": normalized["as_of"],
+        },
+        "financialHistory": {"annual": [], "quarterly": []},
+        "valuation": {
+            "bank": {
+                "book_value_per_share": normalized["book_value_per_share"],
+                "ttm_roe": normalized["ttm_roe"],
+                "current_payout_ratio": normalized["current_payout_ratio"],
+                "cet1_ratio": normalized["cet1_ratio"],
+                "capital_adequacy_ratio": normalized["capital_adequacy_ratio"],
+                "assumptions": {
+                    "base_cost_of_equity": assumptions["base_cost_of_equity"],
+                    "terminal_roe": assumptions["terminal_roe"],
+                    "terminal_growth": assumptions["terminal_growth"],
+                    "forecast_years": assumptions["forecast_years"],
+                },
+                "scenarios": scenarios,
+            },
+            "modelPolicy": {
+                "primary": "residual_income",
+                "crossChecks": ["ddm", "justified_pb"],
+                "publishable": True,
+                "publicationState": "review_required",
+                "reason": (
+                    "Residual income is the primary bank model; DDM and justified "
+                    "P/B remain separate supporting checks."
+                ),
+                "warnings": list(audit_result.get("warnings", [])),
+            },
+            "note": (
+                "Bank deposits are operating funding and are not treated as "
+                "ordinary debt in an enterprise-value DCF."
+            ),
+        },
+    }
 
 
 def source_record(fact: dict[str, Any], document: dict[str, Any]) -> dict[str, Any]:
@@ -633,6 +719,7 @@ def main() -> int:
             ),
         },
     }
+    company = build_public_bdo_artifact(audit_result)
     write_javascript_module(FRONTEND_OUTPUT, company)
     print(
         json.dumps(
