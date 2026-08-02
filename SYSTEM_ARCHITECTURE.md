@@ -15,6 +15,17 @@ two related runtimes:
 
 The repository also includes a local PDF parser / ingest pipeline that extracts financial statement data from filings and feeds reviewable outputs into the research layer.
 
+### 1.1 Repository boundary
+
+Active runtime code stays at the root under `backend/`, `frontend/`,
+`infrastructure/`, `pdf-parser-script/`, and `scripts/`. Current methodology,
+product, and development references live under `docs/` and are indexed by
+`docs/README.md`. Superseded references and inactive prototypes live under the
+tracked `archive/reference/` tree. Source filings, SEC caches, parser evidence,
+private valuation results, generated reports, and recovery snapshots remain in
+the granular Git-ignored `archive/local-*`, `archive/generated-reports/`, and
+`archive/root-snapshot/` trees and are never deployable assets.
+
 ## 2. High-Level Architecture
 
 The system is organized into four layers:
@@ -30,7 +41,7 @@ The system is organized into four layers:
 
 3. Data layer
    - Embedded research datasets in the frontend
-   - Parsed filing outputs in `output/`
+   - Private parsed filing outputs in `archive/local-audit/`
    - Optional Postgres persistence for users, companies, valuations, and market assumptions
    - Jurisdiction-specific source facts and assumptions, normalized into shared canonical financial fields
 
@@ -59,14 +70,12 @@ App shell:
 
 Primary local research modules:
 
-- `frontend/src/research/pages/ResearchDesk.tsx`
 - `frontend/src/research/pages/Rankings.tsx`
 - `frontend/src/research/pages/ValuationLab.tsx`
 - `frontend/src/research/pages/FinancialHealth.tsx`
 - `frontend/src/research/pages/Briefings.tsx`
 - `frontend/src/research/pages/Portfolio.tsx`
 - `frontend/src/research/pages/SmartBrief.tsx`
-- `frontend/src/research/pages/FilingData.tsx`
 
 This path uses:
 
@@ -77,7 +86,11 @@ This path uses:
 - `frontend/src/research/generated/bdo-valuation.js` for the generated BDO bank valuation snapshot
 - `frontend/src/research/generated/apple-valuation.js` for the public-safe Apple valuation snapshot
 - `frontend/src/research/generated/microsoft-valuation.js` for the public-safe,
-  currently withheld Microsoft valuation snapshot
+  provisional Microsoft valuation snapshot marked `review_required`
+
+Earlier Research Desk and Filing Data page experiments are preserved under
+`archive/reference/legacy-code/root-ui-experiments/`; they are not active
+routes in the consolidated beta application.
 
 It is designed to run without:
 
@@ -226,17 +239,17 @@ selected without a live quote or API request.
 The BDO reference path is:
 
 ```text
-FS-Testing/BDO Unibank/*.pdf
+archive/local-data/pse/financial-statements/BDO Unibank/*.pdf
         |
         v
 pdf-parser-script/ingest_archetype_testing.py
         |
-        +--> output/fs-testing/bdo/corpora/BDO/{facts,requirements,validation}.json
+        +--> archive/local-audit/pse/fs-testing/bdo/corpora/BDO/{facts,requirements,validation}.json
         |
         v
 scripts/build_bdo_valuation_pipeline.py
         |
-        +--> output/fs-testing/bdo/valuation-result.json  (audit output)
+        +--> archive/local-audit/pse/fs-testing/bdo/valuation-result.json  (private audit output)
         +--> frontend/src/research/generated/bdo-valuation.js
         |
         v
@@ -475,7 +488,7 @@ These files describe the original implemented model set. The separate
 `backend/app/us_valuation/` package now implements the first U.S. archetype:
 Apple's mature hardware/services lane with FCFF DCF as primary and EPV as an
 unblended support model. Other archetypes in
-`US_EQUITY_VALUATION_ENGINE_FRAMEWORK.md` remain planned until their code,
+`docs/methodology/united-states/equity-valuation-engine-framework.md` remain planned until their code,
 mapping and tests exist.
 
 ## 7.1 Discounted Cash Flow
@@ -777,10 +790,10 @@ derived audit result are separate outputs.
 
 Generated artifacts are stored in:
 
-- `output/pdf/`
-- `output/validation/`
-- `output/archetype-testing/`
-- `output/fs-testing/bdo/valuation-result.json`
+- `archive/generated-reports/pdf/`
+- `archive/generated-reports/validation/`
+- `archive/local-audit/pse/archetype-testing/`
+- `archive/local-audit/pse/fs-testing/bdo/valuation-result.json`
 
 These artifacts include:
 
@@ -908,8 +921,8 @@ If you need to modify the system, read these first:
 
 The sector-aware valuation policy and implementation contract are documented in:
 
-- `PSE_VALUATION_ENGINE_FRAMEWORK_CONSOLIDATED.md`
-- `US_EQUITY_VALUATION_ENGINE_FRAMEWORK.md`
+- `docs/methodology/philippines/valuation-engine-framework.md`
+- `docs/methodology/united-states/equity-valuation-engine-framework.md`
 
 The PSE framework is the source of truth for Philippine subsector model
 selection, equations, public-data fallbacks, discount-rate policy, blending
@@ -931,7 +944,7 @@ valuation engine should calculate.
 - Filing-specific inline XBRL, issuer extensions/segments, scheduled refreshes,
   full dilution roll-forwards, centralized cross-process SEC throttling and the
   remaining U.S. archetype model library are not yet implemented.
-- The repo contains generated artifacts under `output/`; these are outputs, not source of truth.
+- Local generated artifacts live under `archive/generated-reports/`; these are outputs, not source of truth.
 - Source PDFs are not required by the browser-local UI after the generated BDO
   snapshot has been built, but they remain necessary to reproduce the parser
   and transformation run.
@@ -1063,7 +1076,7 @@ Rules:
 ### 17.5 Archetype model routing
 
 The U.S. router must use the archetype matrix in
-`US_EQUITY_VALUATION_ENGINE_FRAMEWORK.md`. Principal routes include:
+`docs/methodology/united-states/equity-valuation-engine-framework.md`. Principal routes include:
 
 | Archetype | Primary route | Required support when valid |
 |---|---|---|
@@ -1188,8 +1201,8 @@ Minimum acceptance criteria:
 
 The full normalized fact set and source map are private audit material:
 
-- `output/us-testing/aapl/valuation-result.json`
-- `output/us-testing/aapl/sec-cache/`
+- `archive/local-audit/us/aapl/valuation-result.json`
+- `archive/local-audit/us/aapl/sec-cache/`
 
 The frontend and public API receive a reduced DTO that excludes raw financial
 statement values:
@@ -1279,7 +1292,7 @@ output as an official fair value.
 
 Private SEC response provenance, normalized facts, source hashes, and any raw
 filing-table transcriptions remain in the local untracked audit output under
-`output/us-testing/msft/`. The public artifacts are limited to filing
+`archive/local-audit/us/msft/`. The public artifacts are limited to filing
 attribution, classification, governed public assumptions, derived outputs,
 methodology, and review state. They exclude raw financial-statement values and
 source-PDF/table text, and they never use or expose current or historical stock

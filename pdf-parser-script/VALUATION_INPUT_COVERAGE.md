@@ -1,6 +1,6 @@
 # Valuation-Input Coverage Audit
 
-**Framework reviewed:** `../PSE_VALUATION_ENGINE_FRAMEWORK_CONSOLIDATED.md`
+**Framework reviewed:** `../docs/methodology/philippines/valuation-engine-framework.md`
 **Parser reviewed:** `pdf-parser-script`, parser version 2.3.0
 **Audit date:** July 2026
 

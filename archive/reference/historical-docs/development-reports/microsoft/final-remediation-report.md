@@ -1,5 +1,9 @@
 # Microsoft valuation final remediation report
 
+> **Superseded historical record:** This report describes an earlier withheld
+> Microsoft run. The current controlled-beta artifact is `review_required` and
+> is governed by the root `SYSTEM_ARCHITECTURE.md` and current generated result.
+
 ## Finding-to-fix mapping
 
 | Review finding | Exact remediation | Regression evidence |

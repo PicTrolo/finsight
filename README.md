@@ -19,8 +19,8 @@ The default experience is a no-cost, browser-local mockup for four Industrial-se
 - Transparent rules-based Smart Brief
 - Responsive desktop and mobile navigation
 - Apple SEC filing ingestion with a public-safe FCFF/EPV valuation range
-- Microsoft SEC filing ingestion with a public-safe, currently withheld
-  enterprise-software/cloud valuation route
+- Microsoft SEC filing ingestion with a public-safe, provisional
+  enterprise-software/cloud valuation route marked `review_required`
 
 Current and historical market prices are intentionally excluded. Portfolio current value and P/L are therefore not calculated.
 
@@ -57,7 +57,7 @@ SEC_USER_AGENT="FinSight monitored-contact@example.com" \
 python3 scripts/build_apple_us_valuation_pipeline.py --refresh
 ```
 
-The full audit result stays under `output/us-testing/aapl/`. The frontend and
+The full audit result stays under `archive/local-audit/us/aapl/`. The frontend and
 `GET /api/us-valuations/AAPL` use reduced artifacts that exclude raw financial
 statement amounts and all stock-price fields.
 
@@ -71,15 +71,14 @@ Microsoft maps from SEC SIC 7372 to FinSight's Technology sector and
 SEC_USER_AGENT='FinSight contact@example.com' PYTHONPATH=backend python3 scripts/build_us_valuation_pipeline.py --cik 0000789019 --ticker MSFT --short-name Microsoft --subsector 'Enterprise software & cloud' --valuation-date 2026-08-01
 ```
 
-The command replays the tracked, minimized private SEC capture under
-`backend/tests/fixtures/us/private_captures/msft-2026-08-01/` by default.
-It contains only the SEC identity and normalized-concept fields required to
-reproduce this controlled release; it is intentionally outside
-`frontend/public`. `valuation_date` is a strict filing/fact cutoff, so
+The command first uses the local controlled SEC capture under
+`archive/local-audit/us/msft/controlled-capture/`, then falls back to the
+reviewed reduced test fixture when the local archive is unavailable. Neither
+source is exposed through `frontend/public`. `valuation_date` is a strict filing/fact cutoff, so
 later-filed SEC data is excluded even if present in a cache. Use `--refresh
 --capture-private-fixture` only for a deliberately reviewed replacement capture
 with the supplied SEC contact identity. Its private audit output remains under
-`output/us-testing/msft/`; checked-in frontend and API artifacts contain only
+`archive/local-audit/us/msft/`; checked-in frontend and API artifacts contain only
 filing attribution, governed public assumptions, derived outputs, and review
 metadata.
 
@@ -91,6 +90,20 @@ requires review and the DCF/EPV dispersion exceeds the review threshold. The
 pipeline will not carry the evidence into a later filing. As with Apple, the
 Microsoft artifacts exclude raw financial-statement values, current or
 historical prices, price-based upside/downside, and buy/hold/sell labels.
+
+### Rebuild BDO
+
+BDO routes through the Philippine Banks subsector and uses residual income as
+its primary model, with DDM and justified P/B as separate checks:
+
+```sh
+PYTHONPATH=backend python3 scripts/build_bdo_valuation_pipeline.py
+```
+
+The parser corpus and full audit result remain local under
+`archive/local-audit/pse/fs-testing/bdo/`. The generated browser module contains
+only derived valuation outputs, approved ratios/assumptions, warnings, and
+source attribution—not raw filing tables, labels, text, or reported amounts.
 
 ## Optional full stack
 
@@ -104,7 +117,9 @@ cp .env.example .env
 
 ## Data and methodology
 
-The derived demo dataset in `frontend/src/research/` was transcribed from the supplied FY2025 Industrial-company filings. User-supplied PDFs and workbooks remain local and are intentionally excluded from Git.
+Current methodology documents are indexed in [`docs/README.md`](docs/README.md).
+User-supplied PDFs, workbooks, parser evidence, and private audit results remain
+under the ignored local folders described by [`archive/README.md`](archive/README.md).
 
 Each company can also carry optional `financialHistory.annual` and
 `financialHistory.quarterly` records. The current one-period snapshot remains
@@ -116,11 +131,13 @@ together.
 
 The Graham-style model replaces the original U.S. AAA-yield term with a Philippine long-government-bond proxy. It uses the 7.052% accepted average yield from the Bureau of the Treasury's 23 June 2026 auction and an explicit 6.0% through-cycle normalizer.
 
-Health thresholds start from the supplied `Financial Health Metrics.pdf` and become stricter or more permissive according to the user's risk profile. They are investor screens, not universal accounting rules.
+Health thresholds started from the archived local financial-health reference and
+become stricter or more permissive according to the user's risk profile. They
+are investor screens, not universal accounting rules.
 
 ## Repository notes
 
-- Active feature branch: `feature/gabay-industrial-investor-app`
-- The earlier dependency-free mockup is preserved in `prototype-static/` for reference.
+- Consolidated local branch: `finsight/consolidated`
+- The earlier dependency-free mockup is preserved in `archive/reference/legacy-code/prototype-static/`.
 - This is an educational prototype, not investment advice.
 - Production use requires validated ingestion, licensed news/data feeds where applicable, security review, privacy controls, and legal/compliance review.

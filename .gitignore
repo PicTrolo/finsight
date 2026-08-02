@@ -47,3 +47,10 @@ tmp/
 Financial Health Metrics.pdf
 *.xlsx
 ~$*
+
+# Local repository archive (preserved on disk, never committed or deployed)
+/archive/local-data/**
+/archive/local-audit/**
+/archive/local-cache/**
+/archive/generated-reports/**
+/archive/root-snapshot/**

@@ -116,7 +116,7 @@ override.
 ## Valuation-framework coverage
 
 The canonical catalog and requirement templates are aligned with
-`../PSE_VALUATION_ENGINE_FRAMEWORK_CONSOLIDATED.md`. The field-by-field coverage
+`../docs/methodology/philippines/valuation-engine-framework.md`. The field-by-field coverage
 matrix is documented in:
 
 `VALUATION_INPUT_COVERAGE.md`
