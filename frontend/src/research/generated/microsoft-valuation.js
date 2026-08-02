@@ -346,8 +346,8 @@ export default {
         }
       },
       "methodology": {
-        "forecast_policy": "FINSIGHT_US_FORECAST_DISCOUNT_VALIDATION_POLICY.md",
-        "sector_framework": "US_EQUITY_VALUATION_ENGINE_FRAMEWORK.md",
+        "forecast_policy": "docs/methodology/united-states/forecast-discount-validation-policy.md",
+        "sector_framework": "docs/methodology/united-states/equity-valuation-engine-framework.md",
         "source_policy": "SEC Companyfacts, submissions and governed filing-specific Products/Services tables; no exchange prices"
       },
       "data_boundary": {

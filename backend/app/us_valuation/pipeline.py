@@ -321,8 +321,8 @@ def _withheld_segment_evidence_result(
             },
         },
         "methodology": {
-            "forecast_policy": "FINSIGHT_US_FORECAST_DISCOUNT_VALIDATION_POLICY.md",
-            "sector_framework": "US_EQUITY_VALUATION_ENGINE_FRAMEWORK.md",
+            "forecast_policy": "docs/methodology/united-states/forecast-discount-validation-policy.md",
+            "sector_framework": "docs/methodology/united-states/equity-valuation-engine-framework.md",
             "source_policy": "SEC Companyfacts, submissions and governed filing-specific reportable-segment tables; no exchange prices",
         },
     }
@@ -520,8 +520,8 @@ def build_us_valuation(
         "forecast_quality": forecast_quality,
         "review": review,
         "methodology": {
-            "forecast_policy": "FINSIGHT_US_FORECAST_DISCOUNT_VALIDATION_POLICY.md",
-            "sector_framework": "US_EQUITY_VALUATION_ENGINE_FRAMEWORK.md",
+            "forecast_policy": "docs/methodology/united-states/forecast-discount-validation-policy.md",
+            "sector_framework": "docs/methodology/united-states/equity-valuation-engine-framework.md",
             "source_policy": "SEC Companyfacts, submissions and governed filing-specific Products/Services tables; no exchange prices",
         },
     }

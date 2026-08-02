@@ -10,7 +10,7 @@ from build_us_valuation_pipeline import ROOT, build_issuer_artifacts
 
 
 CIK = "0000320193"
-OUTPUT_ROOT = ROOT / "output" / "us-testing" / "aapl"
+OUTPUT_ROOT = ROOT / "archive" / "local-audit" / "us" / "aapl"
 
 
 def main() -> int:

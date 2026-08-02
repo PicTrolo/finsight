@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS files (
 -- Valuation domain
 -- ---------------------------------------------------------------------------
 
--- PSE-listed companies. Seeded from the PH-Stocks/ sector folders.
+-- PSE-listed companies. Seeded from the locally archived sector folders.
 CREATE TABLE IF NOT EXISTS companies (
   id         SERIAL PRIMARY KEY,
   ticker     TEXT NOT NULL UNIQUE,

@@ -3,6 +3,7 @@
   "valuation_date": "2026-07-31",
   "market": "US",
   "currency": "USD",
+  "ticker": "AAPL",
   "issuer": {
     "cik": "0000320193",
     "ticker": "AAPL",
@@ -42,11 +43,13 @@
       "products": {
         "label": "Products",
         "initial_revenue_growth": 0.07740135179640473,
+        "target_operating_margin": null,
         "target_gross_margin": 0.369756340430778
       },
       "services": {
         "label": "Services",
         "initial_revenue_growth": 0.12918457305447345,
+        "target_operating_margin": null,
         "target_gross_margin": 0.7464424022978013
       }
     },
@@ -129,12 +132,12 @@
     "status": "review_required",
     "errors": [],
     "warnings": [
-      "Products and Services evidence is governed filing-table transcription; automated filing-specific inline-XBRL extraction is not yet implemented."
+      "Segment evidence is governed filing-table transcription; automated filing-specific inline-XBRL extraction is not yet implemented."
     ],
     "checks": {
       "segment_forecast_required": {
         "status": "pass",
-        "value": true
+        "value": false
       },
       "segment_reconciliation": {
         "status": "pass",
@@ -181,7 +184,7 @@
       "Fully diluted shares are proxied by the latest SEC cover-page/common share count plus the latest reported incremental shares from share-based awards; a complete award roll-forward is not yet modeled.",
       "Operating NWC uses a consistent four-account public-data definition and may omit issuer-specific operating accruals.",
       "Operating leases remain in operating expense and are not added to debt; finance leases are included when separately reported.",
-      "Products and Services evidence is governed filing-table transcription; automated filing-specific inline-XBRL extraction is not yet implemented."
+      "Segment evidence is governed filing-table transcription; automated filing-specific inline-XBRL extraction is not yet implemented."
     ],
     "price_dependent_inputs_used": false,
     "prohibited_output_check": {
@@ -192,9 +195,9 @@
     }
   },
   "methodology": {
-    "forecast_policy": "FINSIGHT_US_FORECAST_DISCOUNT_VALIDATION_POLICY.md",
-    "sector_framework": "US_EQUITY_VALUATION_ENGINE_FRAMEWORK.md",
-    "source_policy": "SEC Companyfacts and submissions; no exchange prices"
+    "forecast_policy": "docs/methodology/united-states/forecast-discount-validation-policy.md",
+    "sector_framework": "docs/methodology/united-states/equity-valuation-engine-framework.md",
+    "source_policy": "SEC Companyfacts, submissions and governed filing-specific Products/Services tables; no exchange prices"
   },
   "data_boundary": {
     "raw_financial_statement_values_included": false,

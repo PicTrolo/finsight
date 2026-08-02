@@ -16,12 +16,12 @@ export const PHILIPPINE_ASSUMPTIONS = {
 
 export const SOURCE_LINKS = {
   valuation: {
-    label: "Valuation-Models.xlsx",
-    href: "./Valuation-Models.xlsx",
+    label: "FinSight valuation methodology",
+    href: "/valuation#model-guide-title",
   },
   health: {
-    label: "Financial Health Metrics.pdf",
-    href: "./Financial%20Health%20Metrics.pdf",
+    label: "FinSight health methodology",
+    href: "/health",
   },
 };
 
@@ -37,7 +37,7 @@ export const INDUSTRIAL_COMPANIES = [
     insight: "Scale leader; leverage and the 2025 EPS decline are the main checks.",
     source: {
       label: "2025 Aboitiz Integrated Report - AboitizPower statements, pp. 158-165",
-      href: "./PH-Stocks/Industrial/Aboitiz%20Financial%20Statements/2025%20Aboitiz%20Integrated%20Report.pdf#page=80",
+      href: "https://edge.pse.com.ph/",
     },
     financials: {
       period: "FY 2025",
@@ -100,7 +100,7 @@ export const INDUSTRIAL_COMPANIES = [
     insight: "Cash exceeds debt and margins remain strong; earnings fell year on year.",
     source: {
       label: "Semirara 2025 SEC Form 17-A - consolidated statements, pp. 140-143",
-      href: "./PH-Stocks/Industrial/Semirara%20Financial%20Statements/MSRD%20SEC%20Form%2017A%202025%20Amended%20Semirara%20Mining%20and%20Power%20Corporation%2020April2026.pdf#page=140",
+      href: "https://edge.pse.com.ph/",
     },
     financials: {
       period: "FY 2025",
@@ -161,7 +161,7 @@ export const INDUSTRIAL_COMPANIES = [
     insight: "Revenue and parent EPS improved, but leverage and finance costs are elevated.",
     source: {
       label: "Alsons 2025 SEC Form 17-A - consolidated statements, pp. 63-69",
-      href: "./PH-Stocks/Industrial/Alsons%20Financial%20Statements/2026-04-15%20ACR%2017A_2025_Final_compressed.pdf#page=63",
+      href: "https://edge.pse.com.ph/",
     },
     financials: {
       period: "FY 2025",
@@ -222,7 +222,7 @@ export const INDUSTRIAL_COMPANIES = [
     insight: "Revenue grew, while lower oil income and project debt pressured returns.",
     source: {
       label: "PetroEnergy 2025 SEC Form 17-A - MD&A financial tables, pp. 30 and 34",
-      href: "./PH-Stocks/Industrial/PetroEnergy%20Financial%20Statements/PERC%20SEC%2017-A%202025.pdf#page=30",
+      href: "https://edge.pse.com.ph/",
     },
     financials: {
       period: "FY 2025",

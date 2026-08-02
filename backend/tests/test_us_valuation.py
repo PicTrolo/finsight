@@ -191,7 +191,17 @@ def microsoft_source_manifest() -> dict:
 
 
 def load_microsoft_current_capture(name: str) -> dict:
-    path = FIXTURES / "private_captures" / "msft-2026-08-01" / name
+    path = (
+        Path(__file__).parents[2]
+        / "archive"
+        / "local-audit"
+        / "us"
+        / "msft"
+        / "controlled-capture"
+        / name
+    )
+    if not path.exists():
+        pytest.skip("local Microsoft controlled capture is not available")
     return json.loads(path.read_text())
 
 

@@ -1,11 +1,11 @@
-"""Seed PSE companies by walking the PH-Stocks/ sector folders.
+"""Seed PSE companies from the locally archived sector folders.
 
 Each `<Sector>/<Company Name>.xlsx` file becomes one company row; the folder name
 is the sector. Tickers come from the curated map below (PSE symbols); anything
 not mapped gets a placeholder derived from the name that an admin can correct
 later via POST /api/companies (upsert by ticker).
 
-The PH-Stocks folder is mounted read-only at /data/PH-Stocks (see docker-compose).
+The ignored archive folder is mounted read-only at /data/PH-Stocks (see docker-compose).
 """
 
 import os

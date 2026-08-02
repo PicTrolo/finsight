@@ -27,8 +27,8 @@ services:
       - "8000:8000"
     volumes:
       - ./backend:/app # live app source (uvicorn --reload picks up changes)
-      # Seed scripts read the sibling PH-Stocks data for the company seed.
-      - ./PH-Stocks:/data/PH-Stocks:ro
+      # Local-only company reference folders are mounted read-only for seeding.
+      - ./archive/local-data/pse/company-universe:/data/PH-Stocks:ro
     environment:
       APP_ENV: development
       PORT: 8000
